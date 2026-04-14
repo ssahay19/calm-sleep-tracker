@@ -1,0 +1,166 @@
+<ion-header [translucent]="true" class="cs-header">
+  <ion-toolbar class="cs-toolbar cs-toolbar--title">
+    <ion-title class="cs-app-title">Calm Sleep</ion-title>
+  </ion-toolbar>
+  <ion-toolbar class="cs-toolbar cs-toolbar--nav">
+    <ion-segment [(ngModel)]="activeSegment" (ionChange)="onSegmentChange($event)" class="cs-segment cs-segment--main" mode="ios" scrollable="false">
+      <ion-segment-button value="log-overnight">
+        <ion-label>Sleep</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="log-sleepiness">
+        <ion-label>Sleepiness</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="view">
+        <ion-label>History</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="cs-page">
+  <div class="content-shell">
+    <!-- Log Overnight Sleep -->
+    @if (activeSegment === 'log-overnight') {
+      <ion-card class="cs-card">
+        <ion-card-header class="cs-card__header">
+          <p class="cs-eyebrow">Rest</p>
+          <ion-card-title class="cs-card__title">Overnight sleep</ion-card-title>
+          <ion-card-subtitle class="cs-card__subtitle">When did you sleep and wake?</ion-card-subtitle>
+        </ion-card-header>
+        <ion-card-content class="cs-card__body">
+          <div class="field-stack">
+            <div class="input-elevated">
+              <label class="field-label" for="bed-input">Bed time</label>
+              <ion-input
+                id="bed-input"
+                aria-label="Bed time"
+                type="datetime-local"
+                [(ngModel)]="bedTimeLocal"
+                [min]="minBedLocal"
+                [max]="maxBedLocal"
+                class="cs-datetime-input"
+              ></ion-input>
+            </div>
+            <div class="input-elevated">
+              <label class="field-label" for="wake-input">Wake time</label>
+              <ion-input
+                id="wake-input"
+                aria-label="Wake time"
+                type="datetime-local"
+                [(ngModel)]="wakeTimeLocal"
+                [min]="minWakeLocal"
+                [max]="maxWakeLocal"
+                class="cs-datetime-input"
+              ></ion-input>
+            </div>
+          </div>
+          <ion-button expand="block" class="cs-cta" shape="round" (click)="logOvernightSleep()" [disabled]="!bedTimeLocal || !wakeTimeLocal">
+            Save sleep log
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+    }
+
+    <!-- Log Sleepiness -->
+    @if (activeSegment === 'log-sleepiness') {
+      <ion-card class="cs-card">
+        <ion-card-header class="cs-card__header">
+          <p class="cs-eyebrow">Check-in</p>
+          <ion-card-title class="cs-card__title">How do you feel?</ion-card-title>
+          <ion-card-subtitle class="cs-card__subtitle">Stanford Sleepiness Scale (1–7)</ion-card-subtitle>
+        </ion-card-header>
+        <ion-card-content class="cs-card__body">
+          <p class="scale-prompt">How sleepy right now?</p>
+          <div class="scale-buttons" role="group" aria-label="Sleepiness scale 1 to 7">
+            @for (val of [1,2,3,4,5,6,7]; track val) {
+              <button
+                type="button"
+                class="scale-pill"
+                [class.scale-pill--active]="sleepinessScale === val"
+                (click)="sleepinessScale = val"
+              >
+                {{ val }}
+              </button>
+            }
+          </div>
+          @if (sleepinessScale) {
+            <p class="scale-description">{{ getScaleDescription(sleepinessScale) }}</p>
+          }
+          <div class="input-elevated input-elevated--spaced">
+            <label class="field-label" for="when-input">When</label>
+            <ion-input
+              id="when-input"
+              aria-label="When you felt this way"
+              type="datetime-local"
+              [(ngModel)]="sleepinessTimeLocal"
+              class="cs-datetime-input"
+            ></ion-input>
+          </div>
+          <ion-button expand="block" class="cs-cta" shape="round" (click)="logSleepiness()" [disabled]="!sleepinessScale">
+            Save check-in
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+    }
+
+    <!-- View Data -->
+    @if (activeSegment === 'view') {
+      <ion-segment [(ngModel)]="viewSegment" class="cs-segment cs-segment--sub" mode="ios">
+        <ion-segment-button value="overnight">
+          <ion-label>Overnight</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="sleepiness">
+          <ion-label>Sleepiness</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+
+      @if (viewSegment === 'overnight') {
+        <ion-list class="view-data-list" lines="none">
+          @if (allOvernightData.length === 0) {
+            <ion-item class="view-empty" lines="none">
+              <ion-label>No overnight sleep logged yet.</ion-label>
+            </ion-item>
+          } @else {
+            @for (entry of allOvernightData; track entry.id) {
+              <ion-item class="view-row">
+                <ion-label class="view-row__label">
+                  <span class="view-row__title">{{ entry.dateString() }}</span>
+                  <span class="view-row__meta">{{ formatTime(entry.getSleepStart()) }} – {{ formatTime(entry.getSleepEnd()) }}</span>
+                  <span class="view-row__detail">{{ entry.summaryString() }}</span>
+                </ion-label>
+              </ion-item>
+            }
+          }
+        </ion-list>
+      }
+
+      @if (viewSegment === 'sleepiness') {
+        <ion-list class="view-data-list" lines="none">
+          @if (allSleepinessData.length === 0) {
+            <ion-item class="view-empty" lines="none">
+              <ion-label>No sleepiness entries yet.</ion-label>
+            </ion-item>
+          } @else {
+            @for (entry of allSleepinessData; track entry.id) {
+              <ion-item class="view-row">
+                <ion-label class="view-row__label">
+                  <span class="view-row__title">{{ entry.getLoggedValue() }} — {{ getScaleDescription(entry.getLoggedValue()) }}</span>
+                  <span class="view-row__meta">{{ formatDateTime(entry.loggedAt) }}</span>
+                </ion-label>
+              </ion-item>
+            }
+          }
+        </ion-list>
+      }
+    }
+  </div>
+
+  <ion-toast
+    [isOpen]="toastOpen"
+    [message]="toastMessage"
+    [color]="toastColor"
+    [duration]="2500"
+    cssClass="cs-toast"
+    (ionDidDismiss)="toastOpen = false"
+  ></ion-toast>
+</ion-content>

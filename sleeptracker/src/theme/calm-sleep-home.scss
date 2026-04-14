@@ -1,0 +1,412 @@
+/* Calm Sleep — scoped to home page */
+app-home {
+  --cs-navy-deep: #0a0e1f;
+  --cs-navy: #12182e;
+  --cs-lavender: #8b93c9;
+  --cs-lavender-muted: #6b7399;
+  --cs-surface-tint: linear-gradient(
+    165deg,
+    rgba(252, 253, 255, 0.98) 0%,
+    rgba(236, 240, 252, 0.96) 48%,
+    rgba(228, 232, 248, 0.94) 100%
+  );
+  --cs-text: #141a33;
+  --cs-text-soft: #4a5270;
+  --cs-text-muted: #6b7288;
+  --cs-accent: #5c6bc0;
+  --cs-glow: 0 0 40px rgba(120, 140, 220, 0.15);
+  --cs-shadow-card: 0 4px 6px rgba(8, 12, 35, 0.04), 0 16px 40px rgba(12, 18, 45, 0.12),
+    0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+  --cs-radius-xl: 22px;
+  --cs-radius-lg: 16px;
+  --cs-font: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  ion-content.cs-page {
+    --font-family: var(--cs-font);
+    font-family: var(--cs-font);
+    --color: var(--cs-text);
+    --background: linear-gradient(180deg, rgba(6, 10, 28, 0.82) 0%, rgba(12, 16, 38, 0.72) 35%, rgba(18, 14, 42, 0.78) 100%),
+      url('/assets/calm-sleep-bg.png') no-repeat center center / cover;
+    --padding-start: 20px;
+    --padding-end: 20px;
+    --padding-top: 8px;
+    --padding-bottom: max(28px, env(safe-area-inset-bottom));
+  }
+
+  ion-content.cs-page::part(background) {
+    backdrop-filter: saturate(1.15) blur(2px);
+  }
+
+  .content-shell {
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-top: 12px;
+    padding-bottom: 8px;
+  }
+
+  .cs-header ion-toolbar {
+    --font-family: var(--cs-font);
+    --border-width: 0;
+  }
+
+  .cs-toolbar--title {
+    --background: transparent;
+    --min-height: 52px;
+    padding-top: env(safe-area-inset-top, 0);
+  }
+
+  .cs-toolbar--nav {
+    --background: transparent;
+    --min-height: auto;
+    --padding-top: 0;
+    --padding-bottom: 12px;
+    padding-inline: 16px;
+  }
+
+  .cs-app-title {
+    font-family: var(--cs-font);
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: rgba(255, 255, 255, 0.96);
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  .cs-segment--main {
+    --background: rgba(8, 12, 32, 0.45);
+    border-radius: 999px;
+    padding: 5px;
+    max-width: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .cs-segment--main ion-segment-button {
+    --indicator-color: transparent;
+    --background: transparent;
+    --background-hover: rgba(255, 255, 255, 0.06);
+    --background-focused: rgba(255, 255, 255, 0.08);
+    --background-activated: rgba(255, 255, 255, 0.1);
+    --background-checked: rgba(255, 255, 255, 0.2);
+    --color: rgba(255, 255, 255, 0.55);
+    --color-checked: #fff;
+    --border-radius: 999px;
+    min-height: 38px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    margin: 0;
+    transition: color 0.2s ease, background 0.2s ease;
+  }
+
+  .cs-segment--main ion-segment-button::part(native) {
+    padding-inline: 10px;
+  }
+
+  .cs-segment--main ion-label {
+    font-family: var(--cs-font);
+    text-transform: none;
+  }
+
+  .cs-segment--sub {
+    --background: rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    padding: 4px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+  }
+
+  .cs-segment--sub ion-segment-button {
+    --indicator-color: transparent;
+    --background: transparent;
+    --background-checked: rgba(255, 255, 255, 0.22);
+    --color: rgba(255, 255, 255, 0.55);
+    --color-checked: #fff;
+    --border-radius: 10px;
+    min-height: 40px;
+    font-weight: 600;
+    font-size: 0.875rem;
+  }
+
+  .cs-segment--sub ion-label {
+    font-family: var(--cs-font);
+  }
+
+  .cs-card {
+    margin: 0 0 24px;
+    border-radius: var(--cs-radius-xl);
+    overflow: hidden;
+    box-shadow: var(--cs-shadow-card), var(--cs-glow);
+    --background: var(--cs-surface-tint);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .cs-card__header {
+    padding: 24px 22px 8px;
+  }
+
+  .cs-eyebrow {
+    font-family: var(--cs-font);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cs-lavender-muted);
+    margin: 0 0 10px;
+  }
+
+  .cs-card__title {
+    font-family: var(--cs-font);
+    font-size: 1.375rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--cs-text);
+    line-height: 1.25;
+    margin: 0;
+  }
+
+  .cs-card__subtitle {
+    font-family: var(--cs-font);
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--cs-text-soft);
+    margin-top: 8px;
+    display: block;
+  }
+
+  .cs-card__body {
+    padding: 12px 20px 24px;
+  }
+
+  .field-stack {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 8px;
+  }
+
+  .input-elevated {
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(100, 110, 180, 0.14);
+    border-radius: var(--cs-radius-lg);
+    padding: 14px 16px 12px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 8px rgba(20, 26, 60, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .input-elevated:focus-within {
+    border-color: rgba(92, 107, 192, 0.45);
+    box-shadow: 0 0 0 3px rgba(92, 107, 192, 0.12), 0 4px 16px rgba(60, 70, 140, 0.08);
+  }
+
+  .input-elevated--spaced {
+    margin-top: 4px;
+  }
+
+  .field-label {
+    display: block;
+    font-family: var(--cs-font);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cs-text-muted);
+    margin-bottom: 8px;
+  }
+
+  ion-input.cs-datetime-input {
+    --padding-start: 0;
+    --padding-end: 0;
+    min-height: 44px;
+    font-family: var(--cs-font);
+  }
+
+  ion-input.cs-datetime-input::part(native) {
+    font-family: var(--cs-font);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--cs-text);
+    letter-spacing: -0.01em;
+  }
+
+  .scale-prompt {
+    font-family: var(--cs-font);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--cs-text-soft);
+    margin: 4px 0 12px;
+  }
+
+  .scale-buttons {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .scale-pill {
+    font-family: var(--cs-font);
+    aspect-ratio: 1;
+    min-height: 44px;
+    min-width: 0;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.65);
+    color: var(--cs-text);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(20, 26, 60, 0.06);
+    border: 1px solid rgba(100, 110, 180, 0.12);
+    transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .scale-pill:active {
+    transform: scale(0.96);
+  }
+
+  @media (hover: hover) {
+    .scale-pill:hover:not(.scale-pill--active) {
+      background: rgba(255, 255, 255, 0.9);
+      border-color: rgba(92, 107, 192, 0.25);
+    }
+  }
+
+  .scale-pill--active {
+    background: linear-gradient(160deg, #6b7fd8 0%, #5c6bc0 45%, #4a56a8 100%);
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 6px 20px rgba(75, 90, 180, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.15) inset;
+  }
+
+  .scale-description {
+    font-family: var(--cs-font);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--cs-text-soft);
+    margin: 0 0 18px;
+    padding: 12px 14px;
+    background: rgba(92, 107, 192, 0.08);
+    border-radius: 12px;
+    border: 1px solid rgba(92, 107, 192, 0.12);
+  }
+
+  ion-button.cs-cta {
+    --background: linear-gradient(180deg, #6d7fd8 0%, #5c6bc0 48%, #4e5ab5 100%);
+    --background-activated: #454fa3;
+    --background-hover: #5a67c4;
+    --color: #fff;
+    --box-shadow: 0 10px 28px rgba(75, 90, 190, 0.42), 0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+    --padding-top: 16px;
+    --padding-bottom: 16px;
+    --border-radius: 999px;
+    margin-top: 12px;
+    font-family: var(--cs-font);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    letter-spacing: 0.04em;
+    text-transform: none;
+    transition: filter 0.2s ease, transform 0.15s ease;
+  }
+
+  ion-button.cs-cta::part(native) {
+    transition: transform 0.15s ease;
+  }
+
+  ion-button.cs-cta:active::part(native) {
+    transform: scale(0.98);
+  }
+
+  @media (hover: hover) {
+    ion-button.cs-cta:hover:not([disabled]) {
+      filter: brightness(1.06);
+    }
+  }
+
+  ion-button.cs-cta[disabled] {
+    opacity: 0.42;
+    --box-shadow: none;
+  }
+
+  .view-data-list {
+    background: transparent;
+    padding: 0;
+  }
+
+  .view-data-list ion-item {
+    --background: transparent;
+    --padding-start: 0;
+    --inner-padding-end: 0;
+    --min-height: auto;
+  }
+
+  .view-row {
+    --background: rgba(255, 255, 255, 0.88);
+    border-radius: var(--cs-radius-lg);
+    margin-bottom: 10px;
+    box-shadow: 0 2px 12px rgba(8, 12, 35, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+  }
+
+  .view-row::part(native) {
+    padding: 16px 18px;
+  }
+
+  .view-row__title,
+  .view-row__meta,
+  .view-row__detail {
+    font-family: var(--cs-font);
+  }
+
+  .view-row__title {
+    display: block;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--cs-text);
+    line-height: 1.35;
+    margin-bottom: 6px;
+  }
+
+  .view-row__meta {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--cs-accent);
+    letter-spacing: 0.01em;
+    margin-bottom: 4px;
+  }
+
+  .view-row__detail {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--cs-text-soft);
+    line-height: 1.4;
+  }
+
+  .view-empty {
+    --background: rgba(255, 255, 255, 0.72);
+    border-radius: var(--cs-radius-lg);
+    margin-bottom: 10px;
+    border: 1px dashed rgba(100, 110, 180, 0.25);
+  }
+
+  .view-empty ion-label {
+    font-family: var(--cs-font);
+    font-size: 0.875rem;
+    color: var(--cs-text-muted) !important;
+    text-align: center;
+  }
+
+  .view-empty::part(native) {
+    justify-content: center;
+    padding: 28px 16px;
+  }
+}

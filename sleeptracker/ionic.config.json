@@ -1,0 +1,7 @@
+{
+  "name": "calm-sleep",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
